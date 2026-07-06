@@ -1,0 +1,37 @@
+<div class="weather-container">
+  <h2>Weather Dashboard</h2>
+
+  <button (click)="fetchWeather()" class="refresh-btn">Refresh Data</button>
+
+  <div *ngIf="isLoading" class="loading-state">
+    <h3>Loading...</h3>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-state">
+    <h3>{{ errorMessage }}</h3>
+  </div>
+
+  <div *ngIf="!isLoading && !errorMessage">
+    <p class="record-count">Total Forecast Records: {{ forecasts.length }}</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Temperature (C)</th>
+          <th>Temperature (F)</th>
+          <th>Summary</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let forecast of forecasts" 
+            [ngStyle]="{'background-color': forecast.temperatureC > 30 ? '#ffcccc' : 'transparent'}">
+          <td>{{ forecast.date }}</td>
+          <td>{{ forecast.temperatureC }}</td>
+          <td>{{ forecast.temperatureF }}</td>
+          <td>{{ forecast.summary }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
